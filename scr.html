@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sacred Bangalore — Temple Heritage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --saffron: #E8640A;
+      --deep-red: #8B1A1A;
+      --gold: #C9920A;
+      --gold-light: #F0C040;
+      --cream: #FAF3E0;
+      --dark-brown: #1A0A00;
+      --warm-gray: #6B5B4E;
+      --stone: #D4C5A9;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--dark-brown);
+      color: var(--cream);
+      font-family: 'Raleway', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, #5C1C00 0%, #1A0A00 60%);
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,146,10,0.04) 60px, rgba(201,146,10,0.04) 61px),
+        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,146,10,0.04) 60px, rgba(201,146,10,0.04) 61px);
+    }
+
+    .hero-ornament {
+      font-size: 2.5rem;
+      color: var(--gold);
+      letter-spacing: 0.5rem;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 1s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+      text-shadow: 0 0 60px rgba(240,192,64,0.4);
+      animation: fadeDown 1s 0.2s ease both;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--cream);
+      font-size: 0.45em;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--stone);
+      font-style: italic;
+      margin-top: 1.5rem;
+      max-width: 560px;
+      line-height: 1.7;
+      animation: fadeDown 1s 0.4s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeDown 1s 0.6s ease both;
+    }
+
+    .btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.85rem 2.2rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover, .btn-primary {
+      background: var(--gold);
+      color: var(--dark-brown);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 1.5rem;
+      animation: bounce 2s infinite;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,10,0,0.95);
+      border-bottom: 1px solid rgba(201,146,10,0.3);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 4rem;
+    }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.2em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* SECTION COMMON */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--gold-light);
+      line-height: 1.15;
+      margin-bottom: 2rem;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold));
+      margin-bottom: 3rem;
+    }
+
+    /* TEMPLE SECTIONS */
+    .temple-hero {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem 3rem;
+    }
+
+    .temple-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .temple-grid.reverse { direction: rtl; }
+    .temple-grid.reverse > * { direction: ltr; }
+
+    .temple-image-wrap {
+      position: relative;
+    }
+
+    .temple-image-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+      filter: sepia(15%) saturate(1.1);
+    }
+
+    .temple-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(201,146,10,0.4);
+      transform: translate(12px, 12px);
+      pointer-events: none;
+    }
+
+    .temple-tag {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      background: var(--saffron);
+      color: white;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      padding: 0.4rem 1rem;
+      text-transform: uppercase;
+    }
+
+    .temple-info h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .temple-info .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--saffron);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .info-pills {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .pill {
+      background: rgba(201,146,10,0.12);
+      border: 1px solid rgba(201,146,10,0.3);
+      color: var(--gold);
+      font-size: 0.72rem;
+      padding: 0.35rem 1rem;
+      letter-spacing: 0.1em;
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .temple-info p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: var(--stone);
+      margin-bottom: 1.2rem;
+    }
+
+    .fact-box {
+      background: rgba(201,146,10,0.07);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .fact-box h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .fact-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .fact-box li {
+      font-size: 0.9rem;
+      color: var(--stone);
+      display: flex;
+      gap: 0.7rem;
+      align-items: baseline;
+    }
+
+    .fact-box li::before {
+      content: '◆';
+      color: var(--saffron);
+      font-size: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    /* GALLERY */
+    .gallery-section {
+      background: rgba(201,146,10,0.04);
+      border-top: 1px solid rgba(201,146,10,0.15);
+      border-bottom: 1px solid rgba(201,146,10,0.15);
+      padding: 5rem 0;
+    }
+
+    .gallery-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      filter: sepia(10%) saturate(1.1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: sepia(0%) saturate(1.3);
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(26,10,0,0.9));
+      padding: 1.5rem 1rem 1rem;
+      transform: translateY(100%);
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover .overlay { transform: translateY(0); }
+
+    .overlay span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      letter-spacing: 0.15em;
+    }
+
+    /* VISITOR INFO */
+    .visitor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .info-card {
+      background: rgba(201,146,10,0.06);
+      border: 1px solid rgba(201,146,10,0.2);
+      padding: 2rem;
+    }
+
+    .info-card h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold-light);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .info-card h3 .icon {
+      width: 28px;
+      height: 28px;
+      background: var(--saffron);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 0.92rem;
+      color: var(--stone);
+      line-height: 1.8;
+    }
+
+    .info-card ul { list-style: none; }
+
+    .info-card li::before {
+      content: '→ ';
+      color: var(--saffron);
+    }
+
+    /* REVIEWS */
+    .reviews-bg {
+      background: linear-gradient(to bottom, var(--dark-brown), #0D0500);
+      padding: 6rem 0;
+    }
+
+    .reviews-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .review-card {
+      background: rgba(201,146,10,0.06);
+      border: 1px solid rgba(201,146,10,0.18);
+      padding: 1.8rem 2rem;
+      position: relative;
+    }
+
+    .review-card .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: rgba(201,146,10,0.15);
+      position: absolute;
+      top: -0.5rem;
+      left: 1.2rem;
+      line-height: 1;
+    }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .reviewer-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+    }
+
+    .review-temple-tag {
+      font-size: 0.7rem;
+      background: rgba(232,100,10,0.2);
+      border: 1px solid rgba(232,100,10,0.4);
+      color: var(--saffron);
+      padding: 0.2rem 0.7rem;
+      font-family: 'Raleway', sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.6rem; }
+
+    .review-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--stone);
+    }
+
+    .review-date {
+      font-size: 0.72rem;
+      color: var(--warm-gray);
+      margin-top: 0.8rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* REVIEW FORM */
+    .review-form {
+      background: rgba(201,146,10,0.06);
+      border: 1px solid rgba(201,146,10,0.25);
+      padding: 2.5rem;
+    }
+
+    .review-form h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.1em;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-family: 'Raleway', sans-serif;
+    }
+
+    input, select, textarea {
+      background: rgba(26,10,0,0.6);
+      border: 1px solid rgba(201,146,10,0.3);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    select option { background: var(--dark-brown); }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .star-rating {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: rgba(201,146,10,0.3);
+      transition: color 0.2s, transform 0.2s;
+      padding: 0;
+    }
+
+    .star-btn:hover, .star-btn.active {
+      color: var(--gold-light);
+      transform: scale(1.2);
+    }
+
+    .submit-btn {
+      background: var(--saffron);
+      border: none;
+      color: white;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover { background: var(--deep-red); }
+
+    .success-msg {
+      display: none;
+      background: rgba(0,150,0,0.1);
+      border: 1px solid rgba(0,200,0,0.3);
+      color: #90EE90;
+      padding: 1rem;
+      margin-top: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0D0500;
+      border-top: 1px solid rgba(201,146,10,0.2);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      letter-spacing: 0.3em;
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      color: var(--warm-gray);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* FULL-WIDTH BG */
+    .full-bg {
+      width: 100%;
+      background: var(--dark-brown);
+    }
+
+    /* SEPARATOR */
+    .temple-separator {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,146,10,0.3), transparent);
+      margin: 0 auto;
+      max-width: 900px;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .temple-grid { grid-template-columns: 1fr; }
+      .temple-grid.reverse { direction: ltr; }
+      .visitor-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ornament">☸ ॐ ☸</div>
+  <h1>
+    <span>Sacred Bangalore</span>
+    Divine Temples of the Garden City
+  </h1>
+  <p class="hero-sub">
+    Discover the ancient spiritual sanctuaries nestled within the heart of Bangalore — timeless monuments of faith, stone, and devotion.
+  </p>
+  <div class="hero-cta">
+    <a href="#gavi" class="btn btn-primary">Gavi Gangadeshwara</a>
+    <a href="#bull" class="btn">Bull Temple</a>
+  </div>
+  <div class="scroll-arrow">↓</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sacred Bangalore</a>
+  <ul class="nav-links">
+    <li><a href="#gavi">Gavi Temple</a></li>
+    <li><a href="#bull">Bull Temple</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+</nav>
+
+<!-- GAVI GANGADESHWARA TEMPLE -->
+<div class="full-bg" id="gavi">
+  <div class="temple-hero">
+    <p class="section-label">First Temple</p>
+    <div class="temple-grid fade-in">
+      <div class="temple-image-wrap">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Gavi_Gangadhareshwara_Temple_Bangalore.jpg/1200px-Gavi_Gangadhareshwara_Temple_Bangalore.jpg"
+          alt="Gavi Gangadeshwara Temple Bangalore"
+          onerror="this.src='https://live.staticflickr.com/4146/5057823064_9a2d8e5b8e_b.jpg'"
+        />
+        <span class="temple-tag">Cave Temple · 9th Century</span>
+      </div>
+      <div class="temple-info">
+        <h2>Gavi Gangadeshwara Temple</h2>
+        <p class="subtitle">ಗವಿ ಗಂಗಾಧರೇಶ್ವರ ದೇವಸ್ಥಾನ</p>
+        <div class="info-pills">
+          <span class="pill">Gavipuram, Bangalore</span>
+          <span class="pill">Shiva Kshetra</span>
+          <span class="pill">UNESCO Recognized</span>
+        </div>
+        <p>
+          Carved entirely from a single monolithic rock, the Gavi Gangadeshwara Temple is one of Bangalore's most awe-inspiring spiritual sites. Hidden within a natural cave, this ancient Shiva temple dates to at least the 9th century and is believed to have been renovated by Kempe Gowda I, the founder of Bangalore, in the 16th century.
+        </p>
+        <p>
+          The temple is celebrated for a spectacular astronomical phenomenon: on Makar Sankranti (mid-January), the rays of the setting sun pass precisely between the horns of the Nandi statue outside, illuminating the Shivalingam inside the cave — a feat of extraordinary ancient astronomical precision.
+        </p>
+        <p>
+          Within the cave complex stand remarkable stone icons of Lord Shiva as Gangadhareshwara bearing the river Ganga, along with sculptures of Agni, Varuna, and a rare disc-shaped Surya panel. The dark interior creates an atmosphere of profound mysticism and devotion.
+        </p>
+        <div class="fact-box">
+          <h4>Sacred Highlights</h4>
+          <ul>
+            <li>Single monolithic rock cave — one of Bangalore's oldest structures</li>
+            <li>Makar Sankranti sunlight miracle — sun rays align with Shivalingam at sunset</li>
+            <li>Rare Surya disc sculpture and Agni–Varuna panels inside the cave</li>
+            <li>Kempe Gowda I renovated it in the 16th century; Hyder Ali added the outer gopuram</li>
+            <li>The cave is said to have been used by sage Agastya for meditation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY GAVI -->
+<div class="full-bg">
+  <section>
+    <p class="section-label">History & Legend</p>
+    <h2 class="section-title">Ancient Origins</h2>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;" class="fade-in">
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);margin-bottom:1.2rem;">
+          The name "Gavi" means cave in Kannada, and "Gangadeshwara" refers to Lord Shiva as the bearer of the celestial river Ganga. According to local legend, sage Agastya discovered this natural cave and consecrated the Shivalingam within it during ancient times.
+        </p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);">
+          Historical records indicate that Kempe Gowda I — who founded Bangalore in 1537 — held this temple in the highest esteem. He is said to have expanded the cave shrine and constructed additional structures around it. He reportedly spent his first night in the cave before laying the foundation of Bangalore, seeking divine blessings for his new city.
+        </p>
+      </div>
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);margin-bottom:1.2rem;">
+          During the reign of Hyder Ali and Tipu Sultan in the 18th century, the temple received further royal patronage. The outer gopuram (tower) seen today is attributed to additions made during this era. The temple continued to be a centre of worship even through waves of political change.
+        </p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);">
+          Today the temple is managed by the Muzrai Department of the Karnataka government. Lakhs of devotees visit the temple during Makar Sankranti to witness the legendary solar phenomenon — an event that showcases the remarkable astronomical knowledge of ancient Indian temple architects.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="temple-separator"></div>
+
+<!-- BULL TEMPLE -->
+<div class="full-bg" id="bull">
+  <div class="temple-hero">
+    <p class="section-label">Second Temple</p>
+    <div class="temple-grid reverse fade-in">
+      <div class="temple-image-wrap">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Dodda_Basavana_Gudi_Bull_Temple_Bangalore.jpg/1200px-Dodda_Basavana_Gudi_Bull_Temple_Bangalore.jpg"
+          alt="Bull Temple Dodda Basavana Gudi Bangalore"
+          onerror="this.src='https://www.thehindu.com/incoming/article33490124.ece/alternates/FREE_1200/BLTTHB1606D07'"
+        />
+        <span class="temple-tag">Nandi Shrine · 16th Century</span>
+      </div>
+      <div class="temple-info">
+        <h2>Bull Temple</h2>
+        <p class="subtitle">ದೊಡ್ಡ ಬಸವಣ್ಣ ಗುಡಿ — Dodda Basavana Gudi</p>
+        <div class="info-pills">
+          <span class="pill">Basavanagudi, Bangalore</span>
+          <span class="pill">Dravidian Architecture</span>
+          <span class="pill">Kempe Gowda Era</span>
+        </div>
+        <p>
+          The Bull Temple — locally known as Dodda Basavana Gudi — is one of the oldest temples in Bangalore and houses the world's largest monolithic Nandi (sacred bull) statue. Built in the Dravidian style in the 16th century by Kempe Gowda I, the temple sits atop Bugle Rock hill in the historic neighbourhood of Basavanagudi — a name literally meaning "town of the bull."
+        </p>
+        <p>
+          The monolithic granite Nandi is a breathtaking sight: measuring approximately 4.6 metres in height and 6.1 metres in length, it is adorned with large coconut earrings and anointed with oil every Monday by devoted priests. The sheer scale of the statue — carved from a single boulder — speaks to the mastery of Karnataka's ancient artisans.
+        </p>
+        <p>
+          Legend holds that a giant bull used to destroy groundnut crops in the area. Kempe Gowda built this temple to appease the bull, transforming it into a divine guardian. The annual Kadalekai Parishe (groundnut fair) held outside the temple is one of Bangalore's most beloved traditions.
+        </p>
+        <div class="fact-box">
+          <h4>Sacred Highlights</h4>
+          <ul>
+            <li>World's largest monolithic Nandi — 4.6 m tall, 6.1 m long granite statue</li>
+            <li>Built by Kempe Gowda I in the 16th century in Dravidian style</li>
+            <li>The bull is adorned with coconut earrings and anointed with oil weekly</li>
+            <li>Annual Kadalekai Parishe (groundnut fair) held in November</li>
+            <li>Located in Bugle Rock park area, offering scenic views of the city</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY BULL -->
+<div class="full-bg">
+  <section>
+    <p class="section-label">History & Legend</p>
+    <h2 class="section-title">Legend of the Sacred Bull</h2>
+    <div class="divider"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;" class="fade-in">
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);margin-bottom:1.2rem;">
+          According to popular legend, a giant bull used to roam the fields of present-day Basavanagudi, wreaking havoc on groundnut crops. The farmers, unable to control the bull, prayed fervently. It is believed that Kempe Gowda I constructed the Bull Temple to consecrate and pacify the bull, transforming it from a destructive force into a divine presence.
+        </p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);">
+          Nandi, the sacred bull, is Lord Shiva's vehicle and foremost devotee. Temples dedicated to Nandi are relatively rare in South India, making Dodda Basavana Gudi especially significant in the religious landscape of Karnataka. Devotees believe that worshipping Nandi brings health, strength, and fulfilment of desires.
+        </p>
+      </div>
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);margin-bottom:1.2rem;">
+          The Kadalekai Parishe, or Groundnut Fair, is held annually in November outside the Bull Temple. Farmers from across the region offer the first harvest of groundnuts to Nandi before selling them in the market — a tradition that has been observed for centuries and draws hundreds of thousands of visitors today.
+        </p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.9;color:var(--stone);">
+          The neighbourhood of Basavanagudi, meaning "bull shrine" in Kannada, takes its very name from this temple — a testament to how profoundly the temple has shaped the identity and culture of the locality for over 400 years.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GALLERY -->
+<div class="gallery-section" id="gallery">
+  <div class="gallery-inner">
+    <p class="section-label">Visual Journey</p>
+    <h2 class="section-title">Temple Gallery</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Gavi_Gangadhareshwara_Temple_Bangalore.jpg/1200px-Gavi_Gangadhareshwara_Temple_Bangalore.jpg"
+          alt="Gavi Temple entrance"
+          onerror="this.src='https://www.tourmyindia.com/states/karnataka/images/gavi-gangadeshwara-temple.jpg'" />
+        <div class="overlay"><span>Gavi Gangadeshwara — Cave Entrance</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Dodda_Basavana_Gudi_Bull_Temple_Bangalore.jpg/1200px-Dodda_Basavana_Gudi_Bull_Temple_Bangalore.jpg"
+          alt="Bull Temple exterior"
+          onerror="this.src='https://www.holidify.com/images/cmsuploads/compressed/1024px-Dodda_Basavana_Gudi_Bull_Temple_Bangalore_20190415062451.jpg'" />
+        <div class="overlay"><span>Bull Temple — Dravidian Gopuram</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Nandi_statue_at_Bull_Temple_Bangalore.jpg/1200px-Nandi_statue_at_Bull_Temple_Bangalore.jpg"
+          alt="Nandi bull statue"
+          onerror="this.src='https://www.trawell.in/admin/images/upload/985785341Bangalore_Bull_Temple_Main.jpg'" />
+        <div class="overlay"><span>The Monolithic Nandi — 4.6 m Tall</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Gavi_Gangadhara_shiva_temple_interior.jpg"
+          alt="Gavi Temple interior cave"
+          onerror="this.src='https://bangalorebyfoot.com/wp-content/uploads/2019/07/gavi-gangadhareshwara-temple-interior.jpg'" />
+        <div class="overlay"><span>Cave Interior — Sacred Shivalingam</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Bull_Temple_Bangalore.jpg/1200px-Bull_Temple_Bangalore.jpg"
+          alt="Bull temple side view"
+          onerror="this.src='https://www.holidify.com/images/cmsuploads/compressed/shutterstock_784665428_20190115122811.jpg'" />
+        <div class="overlay"><span>Bull Temple — Stone Carvings Detail</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Gavi_Gangadhareshwara_Nandi.jpg/1200px-Gavi_Gangadhareshwara_Nandi.jpg"
+          alt="Gavi temple nandi"
+          onerror="this.src='https://www.tourmyindia.com/states/karnataka/images/gavi-gangadeshwara-temple2.jpg'" />
+        <div class="overlay"><span>Gavi Temple — Nandi in Stone</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISITOR INFO -->
+<div class="full-bg" id="visit">
+  <section>
+    <p class="section-label">Plan Your Visit</p>
+    <h2 class="section-title">Visitor Information</h2>
+    <div class="divider"></div>
+    <div class="visitor-grid fade-in">
+      <div class="info-card">
+        <h3><span class="icon">🕌</span> Gavi Gangadeshwara Temple</h3>
+        <ul>
+          <li>Gavipuram, Kempegowda Road, Bangalore — 560019</li>
+          <li>Open: 6:00 AM – 12:30 PM &amp; 5:00 PM – 8:30 PM</li>
+          <li>Best time: Makar Sankranti (January) for the solar event</li>
+          <li>Entry: Free (no entry fee)</li>
+          <li>Dress code: Conservative attire recommended</li>
+          <li>Photography: Allowed in outer areas</li>
+          <li>Nearest Metro: Majestic (Purple &amp; Green Line)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3><span class="icon">🐂</span> Bull Temple (Dodda Basavana Gudi)</h3>
+        <ul>
+          <li>Bugle Rock Road, Basavanagudi, Bangalore — 560004</li>
+          <li>Open: 6:00 AM – 1:00 PM &amp; 5:00 PM – 9:00 PM</li>
+          <li>Best time: November for Kadalekai Parishe (Groundnut Fair)</li>
+          <li>Entry: Free (no entry fee)</li>
+          <li>Dress code: Traditional or conservative attire</li>
+          <li>Photography: Allowed outside the main sanctum</li>
+          <li>Nearest Bus: Basavanagudi Bus Stand (BMTC)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3><span class="icon">📅</span> Festivals &amp; Special Events</h3>
+        <ul>
+          <li>Makar Sankranti (Jan) — Solar miracle at Gavi Temple</li>
+          <li>Maha Shivaratri — Grand celebrations at both temples</li>
+          <li>Kadalekai Parishe (Nov) — Groundnut Fair at Bull Temple</li>
+          <li>Karthika Month — Special pujas every Monday</li>
+          <li>Ugadi — New Year celebrations at both temples</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3><span class="icon">🗺️</span> Getting There</h3>
+        <ul>
+          <li>Both temples are ~5 km apart in South Bangalore</li>
+          <li>Auto-rickshaws and cabs easily available citywide</li>
+          <li>BMTC buses connect to both neighbourhoods</li>
+          <li>Namma Metro: Majestic station is nearest hub</li>
+          <li>Parking: Limited; early morning visits recommended</li>
+          <li>Combine both temples in a single half-day heritage tour</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews-bg" id="reviews">
+  <div class="reviews-inner">
+    <p class="section-label">Visitor Voices</p>
+    <h2 class="section-title">Reviews &amp; Experiences</h2>
+    <div class="divider"></div>
+
+    <div class="reviews-list" id="reviews-list">
+      <!-- Default reviews -->
+      <div class="review-card fade-in">
+        <span class="quote-mark">"</span>
+        <div class="review-meta">
+          <span class="reviewer-name">Ananya Krishnaswamy</span>
+          <span class="review-temple-tag">Gavi Temple</span>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">Witnessing the Makar Sankranti sunrise through the Nandi horns illuminating the Shivalingam was absolutely transcendent. The ancient cave atmosphere is unlike anything else in Bangalore. A must-visit for every Bangalorean and tourist alike.</p>
+        <p class="review-date">March 2025</p>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="quote-mark">"</span>
+        <div class="review-meta">
+          <span class="reviewer-name">Rajesh Venkataraman</span>
+          <span class="review-temple-tag">Bull Temple</span>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">The monolithic Nandi is staggering in person. Photos do not capture the sheer scale of this granite masterpiece. I visited during the Kadalekai Parishe and the atmosphere was electric — thousands of devotees, fragrant groundnuts, and chants filling the air. Profoundly moving.</p>
+        <p class="review-date">November 2024</p>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="quote-mark">"</span>
+        <div class="review-meta">
+          <span class="reviewer-name">Meera Subramaniam</span>
+          <span class="review-temple-tag">Both Temples</span>
+        </div>
+        <div class="stars">★★★★☆</div>
+        <p class="review-text">Did both temples in one morning — highly recommend it! Gavi Temple's cave is mysterious and meditative. Bull Temple is grand and festive. Two completely different spiritual experiences, each wonderful in its own way. Early morning visits are serene and peaceful.</p>
+        <p class="review-date">January 2025</p>
+      </div>
+
+      <div class="review-card fade-in">
+        <span class="quote-mark">"</span>
+        <div class="review-meta">
+          <span class="reviewer-name">Arjun Patel</span>
+          <span class="review-temple-tag">Gavi Temple</span>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">As an architecture enthusiast, I was blown away by the precision of the cave temple. The fact that ancient architects could position structures so precisely for astronomical events is extraordinary. The Surya panel and the cave sculptures are remarkably preserved. A true gem of Bangalore.</p>
+        <p class="review-date">February 2025</p>
+      </div>
+    </div>
+
+    <!-- REVIEW FORM -->
+    <div class="review-form fade-in">
+      <h3>Share Your Experience</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="reviewer-name" placeholder="e.g. Priya Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Temple Visited</label>
+          <select id="temple-select">
+            <option value="Gavi Temple">Gavi Gangadeshwara Temple</option>
+            <option value="Bull Temple">Bull Temple (Dodda Basavana Gudi)</option>
+            <option value="Both Temples">Both Temples</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="star-rating" id="star-rating">
+          <button class="star-btn" data-val="1">★</button>
+          <button class="star-btn" data-val="2">★</button>
+          <button class="star-btn" data-val="3">★</button>
+          <button class="star-btn" data-val="4">★</button>
+          <button class="star-btn" data-val="5">★</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Review</label>
+        <textarea id="review-text" placeholder="Share your spiritual experience, the atmosphere, best time to visit..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitReview()">Submit Review</button>
+      <div class="success-msg" id="success-msg">🙏 Thank you! Your review has been added.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">☸ Sacred Bangalore ☸</p>
+  <p style="margin-top:0.5rem;">Honouring the ancient temples of the Garden City</p>
+  <p style="margin-top:0.4rem;font-size:0.75rem;opacity:0.5;">Gavi Gangadeshwara Temple · Bull Temple (Dodda Basavana Gudi)</p>
+</footer>
+
+<script>
+  // Star rating
+  let selectedRating = 5;
+  const stars = document.querySelectorAll('.star-btn');
+
+  stars.forEach(btn => {
+    btn.addEventListener('mouseenter', () => {
+      const val = parseInt(btn.dataset.val);
+      stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.val) <= val));
+    });
+    btn.addEventListener('click', () => {
+      selectedRating = parseInt(btn.dataset.val);
+      stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.val) <= selectedRating));
+    });
+  });
+
+  document.getElementById('star-rating').addEventListener('mouseleave', () => {
+    stars.forEach(s => s.classList.toggle('active', parseInt(s.dataset.val) <= selectedRating));
+  });
+
+  // Set default 5 stars
+  stars.forEach(s => s.classList.add('active'));
+
+  // Submit review
+  function submitReview() {
+    const name = document.getElementById('reviewer-name').value.trim();
+    const temple = document.getElementById('temple-select').value;
+    const text = document.getElementById('review-text').value.trim();
+
+    if (!name || !text) {
+      alert('Please fill in your name and review before submitting.');
+      return;
+    }
+
+    const starsHtml = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const now = new Date();
+    const dateStr = months[now.getMonth()] + ' ' + now.getFullYear();
+
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML = `
+      <span class="quote-mark">"</span>
+      <div class="review-meta">
+        <span class="reviewer-name">${escapeHtml(name)}</span>
+        <span class="review-temple-tag">${escapeHtml(temple)}</span>
+      </div>
+      <div class="stars">${starsHtml}</div>
+      <p class="review-text">${escapeHtml(text)}</p>
+      <p class="review-date">${dateStr}</p>
+    `;
+
+    document.getElementById('reviews-list').appendChild(card);
+
+    // Reset
+    document.getElementById('reviewer-name').value = '';
+    document.getElementById('review-text').value = '';
+    selectedRating = 5;
+    stars.forEach(s => s.classList.add('active'));
+
+    const msg = document.getElementById('success-msg');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
